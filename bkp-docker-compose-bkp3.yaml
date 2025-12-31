@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+
+  temporal-postgresql:
+    image: postgres:13
+    container_name: temporal-postgresql
+    environment:
+      POSTGRES_USER: temporal
+      POSTGRES_PASSWORD: temporal
+      POSTGRES_DB: temporal
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - temporal-network
+
+  temporal:
+    image: temporalio/server:1.24.1
+    container_name: temporal
+    depends_on:
+      - temporal-postgresql
+    environment:
+      - TEMPORAL_HOME=/etc/temporal
+    volumes:
+      - ./config:/etc/temporal/config
+    ports:
+      - "7233:7233"
+    networks:
+      - temporal-network
+
+  temporal-ui:
+    image: temporalio/ui:latest
+    container_name: temporal-ui
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+    ports:
+      - "8080:8080"
+    networks:
+      - temporal-network
+
+volumes:
+  postgres-data:
+
+networks:
+  temporal-network:
+    driver: bridge

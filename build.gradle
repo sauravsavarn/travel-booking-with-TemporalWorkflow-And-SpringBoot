@@ -1,0 +1,40 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.0'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'in.playground'
+version = '0.0.1-SNAPSHOT'
+description = 'Spring Boot integration with Temporal'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'io.temporal:temporal-sdk:1.24.1'
+    testImplementation 'io.temporal:temporal-testing:1.24.1'
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.0") // automates the generation of API documentation (OpenAPI 3 specification) and provides a Swagger UI for Spring Boot applications using Spring Web MVC
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

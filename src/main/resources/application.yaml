@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: spring-temporal
+
+server:
+  port: 9191
+
+logging:
+  console:
+    enabled: true
+  level:
+    root: info
+    web: info
+
+temporal:
+  address: 127.0.0.1:7233
+
+
